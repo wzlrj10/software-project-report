@@ -1,0 +1,3 @@
+interface:
+  display_name: "软件项目实训报告"
+  short_description: "从仓库梳理功能和证据，编写实训报告与配图，按需转换为可编辑 Word"
