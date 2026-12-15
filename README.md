@@ -2,6 +2,8 @@
 
 从软件项目的源码、页面和测试记录整理实训报告。支持起草 Markdown、检查已有报告遗漏的功能、准备原色界面截图和白底代码图，以及用 Pandoc 导出可编辑 Word。
 
+Word 默认全篇纵向。宽图和宽表按纵向正文栏拆分或重排。核心功能配多段源码，说明不同步骤和关键分支。
+
 ## 安装
 
 将整个仓库克隆到 Codex 的 Skill 目录。默认路径示例使用 `.agents/skills`。也可以放进项目的 `.agents/skills` 随项目使用。
@@ -25,7 +27,7 @@ git clone https://github.com/wzlrj10/software-project-report.git (Join-Path $ski
 
 > `$software-project-report` 检查这份报告还有哪些功能没有写。请补上权限、后台任务和失败分支，配真实界面和关键代码图，待验证的位置标明。
 
-> `$software-project-report` 把当前报告导成 Word。保留正文和图表，更新目录，再检查图题、长表和页码。
+> `$software-project-report` 把当前报告导成全文纵向的 Word。保留正文和图表，更新目录，再检查各节方向、图题、长表和页码。
 
 - [Skill 入口](SKILL.md)
 - [功能盘点表](assets/feature-inventory.md)与[报告骨架](assets/report-outline.md)

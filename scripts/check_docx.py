@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare figures and tables in a Pandoc Markdown report with its Word export."""
+"""Check figures, tables and optional layout requirements in a Pandoc Word export."""
 
 import argparse
 import json
@@ -70,6 +70,34 @@ def has_toc(root):
     return False
 
 
+def portrait_issues(document):
+    sections = document.findall("./w:body//w:p/w:pPr/w:sectPr", NS)
+    sections += document.findall("./w:body/w:sectPr", NS)
+    if not sections:
+        return ["no section properties found"]
+
+    word_ns = f"{{{NS['w']}}}"
+    issues = []
+    for number, section in enumerate(sections, start=1):
+        size = section.find("w:pgSz", NS)
+        attrs = size.attrib if size is not None else {}
+        orientation = attrs.get(f"{word_ns}orient", "portrait")
+        if orientation == "landscape":
+            issues.append(f"section {number} is marked landscape")
+            continue
+
+        try:
+            width = int(attrs.get(f"{word_ns}w", "0"))
+            height = int(attrs.get(f"{word_ns}h", "0"))
+        except ValueError:
+            width = height = 0
+        if orientation != "portrait" or min(width, height) <= 0:
+            issues.append(f"section {number} has unverified paper orientation or dimensions")
+        elif width >= height:
+            issues.append(f"section {number} has non-portrait dimensions ({width} × {height})")
+    return issues
+
+
 def word_counts(docx):
     counts = Counter()
     with ZipFile(docx) as archive:
@@ -82,7 +110,7 @@ def word_counts(docx):
             root = body if part == document else ET.fromstring(archive.read(part))
             counts["Image"] += embedded_images(archive, part, root, entries)
             counts["Table"] += len(root.findall(".//w:tbl", NS))
-        return counts, has_toc(body)
+    return counts, has_toc(body), portrait_issues(body)
 
 
 def main():
@@ -91,11 +119,14 @@ def main():
     parser.add_argument("docx", type=Path)
     parser.add_argument("--pandoc", default="pandoc", help="Pandoc executable name or path")
     parser.add_argument("--require-toc", action="store_true", help="require a Word TOC field")
+    parser.add_argument(
+        "--require-portrait", action="store_true", help="require portrait pages in every Word section"
+    )
     args = parser.parse_args()
 
     try:
         expected = markdown_counts(args.markdown, args.pandoc)
-        actual, toc = word_counts(args.docx)
+        actual, toc, orientation_issues = word_counts(args.docx)
     except (OSError, BadZipFile, KeyError, ValueError, ET.ParseError, subprocess.CalledProcessError) as exc:
         print(f"Could not inspect both files: {exc}", file=sys.stderr)
         return 2
@@ -103,8 +134,14 @@ def main():
     print(f"Embedded images: {actual['Image']} in Word, {expected['Image']} in Markdown")
     print(f"Native tables:   {actual['Table']} in Word, {expected['Table']} in Markdown")
     print(f"Word TOC field:  {'present' if toc else 'absent'}")
+    if args.require_portrait:
+        print("Paper orientation: " + ("; ".join(orientation_issues) or "portrait in all sections"))
     counts_match = all(expected[kind] == actual[kind] for kind in ('Image', 'Table'))
-    return int(not counts_match or (args.require_toc and not toc))
+    return int(
+        not counts_match
+        or (args.require_toc and not toc)
+        or (args.require_portrait and bool(orientation_issues))
+    )
 
 
 if __name__ == "__main__":
