@@ -1,0 +1,10 @@
+digraph reservation_context {
+  graph [rankdir=LR, bgcolor=white, dpi=300, pad=0.22, nodesep=0.55, ranksep=1.05]
+  node [shape=box, fontname="Microsoft YaHei", fontsize=15, margin="0.18,0.12", color="#202020"]
+  edge [fontname="Microsoft YaHei", fontsize=12, color="#202020", arrowsize=0.75]
+
+  reader [label="申请人"]
+  reservation [label="0  预约系统", style=rounded]
+  reader:ne -> reservation:nw [label="预约请求"]
+  reservation:sw -> reader:se [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2"><TR><TD BGCOLOR="white" WIDTH="56">预约结果</TD></TR></TABLE>>, constraint=false]
+}

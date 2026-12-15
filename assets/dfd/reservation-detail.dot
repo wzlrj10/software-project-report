@@ -1,0 +1,35 @@
+digraph reservation_detail {
+  graph [rankdir=TB, bgcolor=white, dpi=300, pad=0.20, nodesep=0.59, ranksep=0.64]
+  node [shape=box, fontname="Microsoft YaHei", fontsize=14, height=0.43, width=1.18, color="#202020"]
+  edge [fontname="Microsoft YaHei", fontsize=11, color="#202020", arrowsize=0.70]
+
+  applicant_in [label="申请人"]
+  applicant_out [label="申请人"]
+  validate [label="1.0  校验预约请求", style=rounded, width=2.2]
+  create [label="2.0  登记预约", style=rounded, width=2.0]
+  slots_in [shape=plain, label=<
+    <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+      <TR><TD BORDER="1" SIDES="LTRB">D1</TD><TD BORDER="1" SIDES="TB" WIDTH="88">预约时段</TD></TR>
+    </TABLE>
+  >]
+  slots_out [shape=plain, label=<
+    <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+      <TR><TD BORDER="1" SIDES="LTRB">D1</TD><TD BORDER="1" SIDES="TB" WIDTH="88">预约时段</TD></TR>
+    </TABLE>
+  >]
+  reservations [shape=plain, label=<
+    <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+      <TR><TD BORDER="1" SIDES="LTRB">D2</TD><TD BORDER="1" SIDES="TB" WIDTH="88">预约记录</TD></TR>
+    </TABLE>
+  >]
+
+  { rank=same; slots_in; applicant_in }
+  { rank=same; slots_out; reservations; applicant_out }
+  applicant_in -> validate [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2"><TR><TD BGCOLOR="white" WIDTH="57">预约请求</TD></TR></TABLE>>]
+  slots_in -> validate [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2"><TR><TD BGCOLOR="white" WIDTH="57">时段状态</TD></TR></TABLE>>]
+  validate -> create [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2"><TR><TD BGCOLOR="white" WIDTH="81">已校验的请求</TD></TR></TABLE>>]
+  validate:e -> applicant_out:n [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2"><TR><TD BGCOLOR="white" WIDTH="81">校验失败结果</TD></TR></TABLE>>, minlen=2]
+  create -> applicant_out [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2"><TR><TD BGCOLOR="white" WIDTH="57">登记结果</TD></TR></TABLE>>]
+  create -> slots_out [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2"><TR><TD BGCOLOR="white" WIDTH="81">时段占用更新</TD></TR></TABLE>>]
+  create -> reservations [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2"><TR><TD BGCOLOR="white" WIDTH="69">新预约记录</TD></TR></TABLE>>]
+}

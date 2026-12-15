@@ -30,5 +30,6 @@ git clone https://github.com/wzlrj10/software-project-report.git (Join-Path $ski
 - [Skill 入口](SKILL.md)
 - [功能盘点表](assets/feature-inventory.md)与[报告骨架](assets/report-outline.md)
 - [功能证据与配图](references/evidence-and-figures.md)
+- [数据流图绘制与导出](references/data-flow-diagrams.md)，附[上下文图](assets/dfd/reservation-context.png)和[展开图](assets/dfd/reservation-detail.png)
 - [Pandoc 和 Word 导出](references/pandoc-and-word.md)
 - [Word 导出结构核对脚本](scripts/check_docx.py)
