@@ -35,3 +35,7 @@ git clone https://github.com/wzlrj10/software-project-report.git (Join-Path $ski
 - [数据流图绘制与导出](references/data-flow-diagrams.md)，附[上下文图](assets/dfd/reservation-context.png)和[展开图](assets/dfd/reservation-detail.png)
 - [Pandoc 和 Word 导出](references/pandoc-and-word.md)
 - [Word 导出结构核对脚本](scripts/check_docx.py)
+
+## 许可证
+
+本项目中由项目作者拥有授权权利的技能文档、模板、脚本和自制示例采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。第三方材料沿用各自的许可。
